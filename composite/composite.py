@@ -28,6 +28,7 @@ class CompositeVentes(ComposantVentes):
         for composant in self._composants:
             composant.afficher(indent + 2)
 
+
 class Region(CompositeVentes):
     pass
 
@@ -36,4 +37,3 @@ class Succursale(CompositeVentes):
 
 class Compagnie(CompositeVentes):
     pass
-    
