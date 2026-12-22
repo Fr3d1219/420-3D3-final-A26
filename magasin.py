@@ -6,9 +6,7 @@
 # est difficile à maintenir et à étendre.
 # Votre travail : le réusiner en appliquant les patrons appris.
 # ============================================================
-from composite.composantventes import ComposantVentes
-from composite.composite import CompositeVentes
-from composite.feuille import FeuilleVentes
+from abc import ABC, abstractmethod
 
 # ============================================================
 # Registre des ventes (liste globale + fonctions libres)
@@ -31,37 +29,89 @@ def total_par_categorie() -> dict:
 def historique() -> list:
     return list(_ventes)
 
+# ============================================================
+# Composants de ventes (interface)
+# ============================================================
+
+class ComposantVentes(ABC):
+    @abstractmethod
+    def ventes_totales(self) -> float:
+        pass
+
+    @abstractmethod
+    def nombre_transactions(self) -> int:
+        pass
+
+    @abstractmethod
+    def afficher(self):
+        pass
+
+# ============================================================
+# Composites de ventes (succursales, régions, compagnie)
+# ============================================================
+class CompositeVentes(ComposantVentes):
+    def __init__(self, nom: str):
+        self._nom = nom
+        self._composants = []
+
+    def ajouter(self, composant: ComposantVentes) -> None:
+        self._composants.append(composant)
+
+    def nom(self) -> str:
+        return self._nom
+
+    def ventes_totales(self) -> float:
+        total = 0.0
+        for composant in self._composants:
+            total += composant.ventes_totales()
+        return total
+
+    def nombre_transactions(self) -> int:
+        total_transactions = 0
+        for composant in self._composants:
+            total_transactions += composant.nombre_transactions()
+        return total_transactions
+
+    def afficher(self, indent: int = 0) -> None:
+        print(' ' * indent + f"Composite: {self.nom()}")
+        for composant in self._composants:
+            composant.afficher(indent + 2)
+
+
+class Region(CompositeVentes):
+    pass
+
+class Succursale(CompositeVentes):
+    pass
+
+class Compagnie(CompositeVentes):
+    pass
 
 # ============================================================
 # Employe
 # ============================================================
 
-class Employe(FeuilleVentes):
-    pass
+class Employe(ComposantVentes):
+    def __init__(self, nom: str):
+        self.nom = nom
 
+    def ventes_totales(self) -> float:
+        total = 0.0
+        for v in _ventes:
+            if v["employe"] == self.nom:
+                total += v["montant"]
+        return total
+    
+    def nombre_transactions(self) -> int:
+        count = 0
+        for v in _ventes:
+            if v["employe"] == self._nom:
+                count += 1
+        return count
 
-# ============================================================
-# Succursale
-# ============================================================
-
-class Succursale(CompositeVentes):
-    pass
-
-
-# ============================================================
-# Region
-# ============================================================
-
-class Region(CompositeVentes):
-    pass
-
-
-# ============================================================
-# Compagnie
-# ============================================================
-
-class Compagnie(CompositeVentes):
-    pass
+    def afficher(self, indent: int = 0) -> None:
+        prefix = "  " * indent
+        print(f"{prefix}👤 {self._nom} — {self.ventes_totales():.2f} $ ({self.nombre_transactions()} transactions)")
 
 
 # ============================================================
