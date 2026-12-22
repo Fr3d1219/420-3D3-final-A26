@@ -115,13 +115,6 @@ class Compagnie(CompositeVentes):
 class Employe(ComposantVentes):
     def __init__(self, nom: str):
         self.nom = nom
-
-    def ventes_totales(self) -> float:
-        total = 0.0
-        for v in _ventes:
-            if v["employe"] == self.nom:
-                total += v["montant"]
-        return total
     
     def nombre_transactions(self) -> int:
         count = 0
