@@ -134,11 +134,11 @@ class Employe(ComposantVentes):
 
 if __name__ == "__main__":
     # Ventes
-    enregistrer_vente("Alice", 59.99, "Jeux vidéo")
-    enregistrer_vente("Alice", 24.50, "Cartes à collectionner")
-    enregistrer_vente("Bob",   89.99, "Jeux vidéo")
-    enregistrer_vente("Carol", 44.00, "Jeux de société")
-    enregistrer_vente("Carol", 12.75, "Cartes à collectionner")
+    enregistrer("Alice", 59.99, "Jeux vidéo")
+    enregistrer("Alice", 24.50, "Cartes à collectionner")
+    enregistrer("Bob",   89.99, "Jeux vidéo")
+    enregistrer("Carol", 44.00, "Jeux de société")
+    enregistrer("Carol", 12.75, "Cartes à collectionner")
 
     # Employés
     alice = Employe("Alice")
